@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RinnRakshak — Predatory Clause Detector</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- Toast -->
+    <div id="toast-container"></div>
+
+    <!-- Modal -->
+    <div id="modal-overlay">
+      <div id="modal-box">
+        <div class="modal-header">
+          <span class="modal-title" id="modal-title">Clause Detail</span>
+          <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <div style="background: white; border-bottom: 1px solid #e5e7eb">
+      <header>
+        <div class="logo">
+          <div class="logo-icon">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="white"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </div>
+          <div>
+            <div class="logo-name">RinnRakshak</div>
+            <div class="logo-sub">Predatory Clause Detector</div>
+          </div>
+        </div>
+        <div class="ai-badge">
+          <div class="ai-dot"></div>
+          AI-Powered
+        </div>
+      </header>
+    </div>
+
+    <!-- Step dots -->
+    <div class="steps">
+      <div class="step-dot active" id="dot-0"></div>
+      <div class="step-line"></div>
+      <div class="step-dot" id="dot-1"></div>
+      <div class="step-line"></div>
+      <div class="step-dot" id="dot-2"></div>
+      <div class="step-line"></div>
+      <div class="step-dot" id="dot-3"></div>
+    </div>
+
+    <main>
+      <!-- STEP 0: UPLOAD -->
+      <section id="step-upload">
+        <div class="hero">
+          <h1>Protect Yourself From<br /><span>Predatory Loans</span></h1>
+          <p>
+            Upload your loan contract and our AI will detect risky clauses,
+            hidden penalties, and unfair terms instantly.
+          </p>
+        </div>
+
+        <input
+          type="file"
+          id="file-input"
+          accept="image/*,.pdf"
+          class="hidden"
+        />
+        <div id="drop-zone">
+          <div id="drop-content">
+            <div class="upload-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <p class="drop-title">Drop your contract here</p>
+            <p class="drop-sub">or click to browse — JPG, PNG, PDF</p>
+            <button
+              class="btn-primary"
+              onclick="document.getElementById('file-input').click()"
+            >
+              📂 Choose File
+            </button>
+          </div>
+          <div id="file-preview" class="hidden"></div>
+        </div>
+
+        <div class="card" style="padding: 20px">
+          <p class="samples-label">Or try a sample contract</p>
+          <div class="sample-grid">
+            <button class="sample-card" onclick="loadSample('payday')">
+              <div class="sample-emoji">💸</div>
+              <div class="sample-name">Payday Loan</div>
+              <div class="sample-desc">High-risk, multiple red flags</div>
+              <span class="badge badge-high">HIGH RISK</span>
+            </button>
+            <button class="sample-card" onclick="loadSample('mortgage')">
+              <div class="sample-emoji">🏠</div>
+              <div class="sample-name">Mortgage Contract</div>
+              <div class="sample-desc">Standard with some concerns</div>
+              <span class="badge badge-med">MEDIUM</span>
+            </button>
+            <button class="sample-card" onclick="loadSample('personal')">
+              <div class="sample-emoji">📋</div>
+              <div class="sample-name">Personal Loan</div>
+              <div class="sample-desc">Mostly fair terms</div>
+              <span class="badge badge-low">LOW RISK</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 1: PROCESSING -->
+      <section id="step-processing">
+        <div class="card proc-card">
+          <div class="spin-wrap">
+            <svg width="64" height="64" viewBox="0 0 64 64">
+              <circle
+                cx="32"
+                cy="32"
+                r="28"
+                fill="none"
+                stroke="#dcfce7"
+                stroke-width="4"
+              />
+              <circle
+                cx="32"
+                cy="32"
+                r="28"
+                fill="none"
+                stroke="#16a34a"
+                stroke-width="4"
+                stroke-dasharray="44 132"
+                stroke-linecap="round"
+              />
+            </svg>
+            <div class="spin-icon" id="proc-icon">🔍</div>
+          </div>
+          <p class="proc-title" id="proc-title">Scanning Document</p>
+          <p class="proc-sub" id="proc-subtitle">Running OCR extraction...</p>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <p class="progress-pct" id="progress-pct">0%</p>
+          <div class="proc-log" id="proc-log">
+            <div>$ Initializing RinnRakshak Engine...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: EXTRACTED TEXT -->
+      <section id="step-extracted">
+        <div class="section-header">
+          <div>
+            <p class="section-title">📄 Extracted Text</p>
+            <p class="section-sub">Review the OCR-extracted contract content</p>
+          </div>
+          <button class="btn-primary" onclick="proceedToAnalysis()">
+            Analyze Clauses
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+        <div class="text-box" id="extracted-text"></div>
+        <button class="btn-outline" onclick="goBack()">
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          Upload Different File
+        </button>
+      </section>
+
+      <!-- STEP 3: RESULTS -->
+      <section id="step-results">
+        <!-- Risk Banner -->
+        <div class="risk-banner">
+          <div class="score-ring" id="score-ring">
+            <span class="score-num" id="risk-score-num">0</span>
+            <span class="score-label">Risk Score</span>
+          </div>
+          <div class="risk-info">
+            <p class="risk-verdict" id="risk-verdict">Analyzing...</p>
+            <p class="risk-summary" id="risk-summary"></p>
+            <div class="risk-stats" id="risk-stats"></div>
+          </div>
+          <div class="export-btns">
+            <button class="btn-outline" onclick="exportReport('json')">
+              ⬇ JSON
+            </button>
+            <button class="btn-outline" onclick="exportReport('txt')">
+              ⬇ TXT
+            </button>
+            <button class="btn-outline" onclick="copyToClipboard()">
+              ⎘ Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- Highlighted text -->
+        <div class="highlight-box">
+          <div class="highlight-label">
+            Contract Text — Risky Terms Highlighted
+          </div>
+          <div class="highlight-content" id="highlighted-text"></div>
+        </div>
+
+        <!-- Search -->
+        <div class="search-wrap">
+          <svg
+            class="search-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+          <input
+            class="search-input"
+            id="clause-search"
+            placeholder="Search detected clauses..."
+            oninput="filterClauses()"
+          />
+        </div>
+
+        <!-- Clauses -->
+        <div id="clause-list"></div>
+
+        <br />
+        <button class="btn-outline" onclick="resetAll()">
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          Analyze Another Contract
+        </button>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
